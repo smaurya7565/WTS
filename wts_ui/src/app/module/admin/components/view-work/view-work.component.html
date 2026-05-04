@@ -1,0 +1,19 @@
+<mat-card class="work-detail-card">
+    <mat-card-header>
+      <mat-card-title>Work Details</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="work-item">
+        <p><strong>Task:</strong> {{ workItem?.tasks }}</p>
+        <p><strong>Start Date:</strong> {{ workItem?.startDate }} {{ workItem?.startTime }}</p>
+        <p><strong>End Date:</strong> {{ workItem?.endDate }} {{ workItem?.endTime }}</p>
+        <p><strong>Remark:</strong> {{ workItem?.remark }}</p>
+        <p><strong>Repeat:</strong> {{ workItem?.repeat }}</p>
+        <p><strong>Alert Medium:</strong> {{ workItem?.alertMedium }}</p>
+        <p><strong>Work Priority:</strong> {{ workItem?.workPriority }}</p>
+        <p><strong>Document:</strong> <a href="{{ workItem?.document }}" target="_blank">View</a></p>
+        <p><strong>Update:</strong> <button (click)="complete(workItem._id)" class="btn">Complete</button></p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+  

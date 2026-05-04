@@ -1,0 +1,11 @@
+<div class="container m-2">
+    <div class="mid-container d-flex scroll-container">
+        <a [routerLink]="pvr.link" class="card education m-2 scroll-content" *ngFor="let pvr of settingList">
+            <div class="overlay"></div>
+            <div class="circle">
+                <p><i [class]="pvr.icon"></i></p>
+            </div>
+            <p>{{pvr.name}}</p>
+        </a>
+    </div>
+</div>

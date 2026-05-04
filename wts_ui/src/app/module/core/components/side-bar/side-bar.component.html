@@ -1,0 +1,16 @@
+<div class="sidebar">
+  <div class="profile">
+    <!-- <img src="path-to-profile-image.jpg" alt="loding..."> -->
+    <img src="https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250" alt="loding...">
+    <h6>{{userInfo.name}}</h6>
+    <p>{{userInfo.role}}</p>
+  </div>
+  <a routerLink="dashboard">Dashboard</a>
+  <a routerLink="admin-list" *ngIf="userInfo?.role === 'super_admin'">Admin</a>
+  <a routerLink="work-list" *ngIf="userInfo?.role === 'admin'">Work</a>
+  <a routerLink="Incomplete" *ngIf="userInfo?.role === 'admin'">Incomplete</a>
+  <a routerLink="setting" *ngIf="userInfo?.role === 'super_admin'">Setting</a>
+  <a  (click)="showComingSoonDialog()">Services</a>
+  <!-- <a routerLink="">Contact</a> -->
+</div>
+

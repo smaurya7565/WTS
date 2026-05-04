@@ -1,0 +1,59 @@
+<div class="list-wrapper">
+  <div class="row align-items-center" >
+    <div class="col-sm-6 text-start">
+      <div class="heading">Work List</div>
+    </div>
+    <div class="col-sm-6 text-end">
+      <div class="heading">
+        <a (click)="add()" class="btn btn-primary">Add Work</a>
+      </div>
+    </div>
+  </div>
+  <div class="row align-items-center filter">
+    <div class="col-sm-7 text-start row m-2">
+      <div class="form-check col-sm">
+        <input class="form-check-input" (change)="onChange($event)" type="radio" name="flexRadioDefault" checked
+          [value]="1">
+        <label class="form-check-label" for="flexRadioDefault1">
+          Total Work
+        </label>
+      </div>
+      <div class="form-check col-sm">
+        <input class="form-check-input" (change)="onChange($event)" type="radio" name="flexRadioDefault" [value]="2">
+        <label class="form-check-label" for="flexRadioDefault2">
+          Incomplete Work
+        </label>
+      </div>
+      <div class="form-check col-sm">
+        <input class="form-check-input" (change)="onChange($event)" type="radio" name="flexRadioDefault" [value]="3">
+        <label class="form-check-label" for="flexRadioDefault2">
+          Complete Work
+        </label>
+      </div>
+      <div class="form-check col-sm">
+        <input class="form-check-input" (change)="onChange($event)" type="radio" name="flexRadioDefault" [value]="4">
+        <label class="form-check-label" for="flexRadioDefault2">
+          Work By Date
+        </label>  
+      </div>
+    </div>
+    <div class="col-sm-4 text-end">
+      <form [formGroup]="filterData" (ngSubmit)="submitForm()" class="row p-1" *ngIf="!true">
+        <div class="col-sm-4">
+          <label for="startDate">Start Date <samp>*</samp></label>
+          <input type="date" formControlName="startDate" required>
+        </div>
+        <div class="col-sm-4">
+          <label for="endDate">End Date <samp>*</samp></label>
+          <input type="date" formControlName="endDate" required>
+        </div>
+        <div class="col-sm-4">
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="col-12">
+    <app-table [data]="tableData" *ngIf="tableData"></app-table>
+  </div>  
+</div>

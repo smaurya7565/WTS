@@ -1,0 +1,82 @@
+<div class="Work-Schedule-wrapper">
+    <div class="row align-items-center">
+        <div class="col-sm-6 text-start">
+            <div class="heading">{{heading}}</div>
+        </div>
+        <div class="col-sm-6 text-end">
+            <div class="heading">
+                <a (click)="goBack()" class="btn btn-primary">Work List</a>
+            </div>
+        </div>
+    </div>
+    <form [formGroup]="scheduleForm" (ngSubmit)="submitForm()" *ngIf="scheduleForm">
+        <div class="form-container">
+            <div class="row">
+                <div class="col-sm">
+                    <label for="startDate">Start Date <samp>*</samp></label>
+                    <input type="date" formControlName="startDate" required>
+                </div>
+                <div class="col-sm">
+                    <label for="startTime">Start Time <samp>*</samp></label>
+                    <input type="time" formControlName="startTime" required>
+                </div>
+                <div class="col-sm">
+                    <label for="endDate">End Date <samp>*</samp></label>
+                    <input type="date" formControlName="endDate" required>
+                </div>
+                <div class="col-sm">
+                    <label for="endTime">End Time <samp>*</samp></label>
+                    <input type="time" formControlName="endTime" required>
+                </div>
+                <div class="col-sm">
+                    <label for="tasks">Tasks <samp>*</samp></label>
+                    <select formControlName="tasks">
+                        <option value="">Select</option>
+                        <option *ngFor="let pvr of taskList" [value]="pvr.value">{{pvr.name}}</option>
+                    </select>
+                </div>
+                
+            </div>
+            <div class="row">
+                <div class="col-sm">
+                    <label for="alertMedium">Remark <samp>*</samp></label>
+                    <textarea formControlName="remark" cols="30" rows="10"></textarea>
+                </div>
+                <div class="col-sm">
+                    <label for="document">Document <a *ngIf="this.workId && docUrl" [href]="docUrl" target="_blank">View</a></label>
+                    <input type="file" formControlName="document">
+                </div>
+                <div class="col-sm">
+                    <label for="repeat">Repeat <samp>*</samp></label>
+                    <select formControlName="repeat">
+                        <option value="">Select</option>
+                        <option *ngFor="let pvr of repeatList" [value]="pvr.value">{{pvr.name}}</option>
+                    </select>
+                </div>
+                <div class="col-sm">
+                    <label for="alertMedium">Alert Message Medium <samp>*</samp></label>
+                    <select formControlName="alertMedium">
+                        <option value="">Select</option>
+                        <option *ngFor="let pvr of messageTypeList" [value]="pvr.value">{{pvr.name}}</option>
+                    </select>
+                </div>
+                <div class="col-sm">
+                    <label for="workPriority">Work Priority <samp>*</samp></label>
+                    <select formControlName="workPriority">
+                        <option value="">Select</option>
+                        <option *ngFor="let pvr of priorityList" [value]="pvr.value">{{pvr.name}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-2">
+                <button type="submit" [disabled]="scheduleForm.invalid">{{!this.workId ? 'Save Schedule': 'Update Work'}}</button>
+            </div>
+            <div class="col-sm-2">
+                <button type="button" *ngIf="!this.workId" (click)="reset()" [disabled]="!scheduleForm.touched">Reset
+                    Form</button>
+            </div>
+        </div>
+    </form>
+</div>

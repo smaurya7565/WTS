@@ -1,0 +1,17 @@
+# Ignore node_modules directory
+/node_modules
+
+# Ignore compiled files and artifacts
+dist/
+*.js
+*.js.map
+
+# Ignore environment specific config files
+src/environments/*.ts
+
+# Ignore IDE/Editor specific files and folders
+.vscode/
+.idea/
+*.iml
+.DS_Store
+.angular

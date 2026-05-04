@@ -1,0 +1,39 @@
+<div class="table-wrapper">
+  <mat-form-field>
+    <mat-label>Filter</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Ex. Mia" #input>
+  </mat-form-field>
+
+  <div class="mat-elevation-z8">
+
+    <!-- dynamic-table.component.html -->
+    <mat-table [dataSource]="dataSource">
+
+      <!-- Dynamic column definition -->
+      <ng-container *ngFor="let col of displayedColumns; let i = index" [matColumnDef]="col">
+        <mat-header-cell *matHeaderCellDef> {{ showlable[i] | titlecase }} </mat-header-cell>
+        <mat-cell *matCellDef="let element" [class.complete]="element[col] == 'completed'"
+          [class.create]="element[col] == 'created'">
+          {{ col == 'emailid' ? 
+         1
+          : element[col] }}
+          <button mat-icon-button (click)="onViewClick(element._id)"
+            [hidden]="element[col] != '64f99e53edafd4d2a1ecbbdd' && col != 'action'">0</button>
+          <button mat-icon-button (click)="onEditClick(element._id)"
+            [hidden]="(element[col] != '64f99e53edafd4d2a1ecbbdd' && col != 'action') || (data.condition && col == 'action') || (element['status'] == 'completed' && col == 'action' )">1</button>
+        </mat-cell>
+      </ng-container>
+
+      <!-- Header Row -->
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+
+      <!-- Row -->
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+
+    </mat-table>
+
+
+
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page of users"></mat-paginator>
+  </div>
+</div>

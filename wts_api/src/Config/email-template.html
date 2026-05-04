@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Email Template</title>
+    <style>
+        /* Add your CSS styles here */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 2px solid #343a40;
+            border-radius: 8px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        p {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to WTS</h1>
+        <p>Dear {{name}},</p>
+        <p>You have to do the following things regarding {{subject}}:</p>
+        <ul>
+            <li>{{text}}</li>
+        </ul>
+        <p>काल करे सो आज कर, आज करे सो अब ।
+            पल में परलय होएगी, बहुरि करेगा कब ॥</p>
+            
+        <p>Best regards,<br>Your Team</p>
+    </div>
+</body>
+</html>

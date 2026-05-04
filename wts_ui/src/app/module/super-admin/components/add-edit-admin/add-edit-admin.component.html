@@ -1,0 +1,101 @@
+<div class="Work-Schedule-wrapper">
+    <div class="row align-items-center">
+        <div class="col-sm-6 text-start">
+            <div class="heading">{{heading}}</div>
+        </div>
+        <div class="col-sm-6 text-end">
+            <div class="heading">
+                <a (click)="goBack()" class="btn btn-primary">Admin List</a>
+            </div>
+        </div>
+    </div>
+    <form [formGroup]="addEditAdmin" (ngSubmit)="onSubmit()" *ngIf="addEditAdmin">
+        <div class="form-container">
+            
+            <div class="row">
+                <div class="col-sm">
+                    <label >Type <samp>*</samp></label>
+                    <select formControlName="usertype">
+                        <!-- <option value="super_admin">SuperAdmin</option> -->
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="col-sm">
+                    <label >First Name<samp>*</samp></label>
+                    <input type="text" formControlName="firstname" required>
+                </div>
+                <div class="col-sm">
+                    <label >Last Name</label>
+                    <input type="text" formControlName="lastname" required>
+                </div>
+                <div class="col-sm">
+                    <label >DOB</label>
+                    <input type="date" formControlName="dob" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm">
+                    <label >Email Id</label>
+                    <input type="email" formControlName="emailid" required>
+                </div>
+                <div class="col-sm">
+                    <label >Mobile Number</label>
+                    <input type="number" formControlName="mobile" required>
+                </div>
+                <div class="col-sm">
+                    <label >Father Name</label>
+                    <input type="text" formControlName="fathername" required>
+                </div>
+                <div class="col-sm">
+                    <label >Address</label>
+                    <input type="text" formControlName="address" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm">
+                    <label>Country</label>
+                    <select formControlName="country" (change)='onCountrySelet($event)'>
+                        <option value="0">Country</option>
+                        <option *ngFor="let pvr of countryList" [value]="pvr.countryID">{{pvr.name}}</option>
+                    </select>
+                </div>
+                <div class="col-sm">
+                    <label>State</label>
+                    <select formControlName="state"  (change)='onStateSelet($event)'>
+                        <option value="0">State</option>
+                        <option *ngFor="let pvr of stateList" [value]="pvr.stateID || pvr.cityID">{{pvr.name}}</option>
+                    </select>
+                </div>
+                <div class="col-sm">
+                    <label>City</label>
+                    <select formControlName="city" >
+                        <option value="0">City</option>
+                        <option *ngFor="let pvr of cityList" [value]="pvr.cityID">{{pvr.name}}</option>
+                    </select>
+                </div>
+                <div class="col-sm">
+                    <label>Zip Code</label>
+                    <input type="number" formControlName="zipcode">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm">
+                    <label >Image</label>
+                    <input type="file" formControlName="imageurl">
+                </div>
+                <div class="col-sm"></div>
+                <div class="col-sm"></div>
+                <div class="col-sm"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-2">
+                <button type="submit" [disabled]="addEditAdmin.invalid">{{true? 'Save Schedule': 'UpdateWork'}}</button>
+            </div>
+            <div class="col-sm-2">
+                <button type="button" *ngIf="true" (click)="reset()" [disabled]="!addEditAdmin.touched">Reset
+                    Form</button>
+            </div>
+        </div>
+    </form>
+</div>
